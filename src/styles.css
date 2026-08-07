@@ -149,6 +149,48 @@ button { color: inherit; }
 .setting-group { margin: 0 0 28px; }
 .setting-group > label { display: flex; justify-content: space-between; margin-bottom: 11px; color: var(--muted); font-size: 11px; }
 .setting-group input { width: 100%; accent-color: var(--purple); }
+.font-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.font-grid button {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-items: center;
+  gap: 9px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  font-size: 10.5px;
+  text-align: left;
+}
+.font-grid button:hover { color: var(--ink); background: var(--paper-deep); }
+.font-grid button.active { color: var(--ink); border-color: var(--purple); background: color-mix(in srgb, var(--purple) 8%, transparent); box-shadow: inset 0 0 0 1px var(--purple); }
+.font-sample { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 6px; color: var(--ink); background: var(--paper-deep); font-size: 20px; }
+.font-sans { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; }
+.font-serif { font-family: "Songti SC", STSong, SimSun, serif; }
+.font-kai { font-family: KaiTi, STKaiti, "Kaiti SC", serif; }
+.font-system { font-family: system-ui, sans-serif; }
+.custom-font-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 12px;
+  overflow: hidden;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  font-size: 10.5px;
+  text-align: left;
+}
+.custom-font-button:hover, .custom-font-button.active { color: var(--purple); border-color: var(--purple); background: color-mix(in srgb, var(--purple) 6%, transparent); }
+.custom-font-button span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.setting-hint { margin: 7px 1px 0; color: var(--muted); font-size: 9px; line-height: 1.55; }
+.visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
 .segmented { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 3px; border-radius: 8px; background: var(--paper-deep); }
 .segmented button { padding: 9px 5px; border: 0; border-radius: 6px; color: var(--muted); background: transparent; cursor: pointer; font-size: 11px; }
 .segmented button.active { color: var(--ink); background: var(--surface); box-shadow: 0 2px 7px rgba(30, 22, 14, .12); }
@@ -163,6 +205,33 @@ button { color: inherit; }
 .book-info dl div { display: grid; grid-template-columns: 100px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .book-info dt { color: var(--muted); font-size: 11px; }.book-info dd { margin: 0; font-size: 11px; }.book-info .hash dd { overflow-wrap: anywhere; font-family: ui-monospace, monospace; font-size: 9px; }
 .primary-link { display: block; padding: 12px; border-radius: 7px; color: white; background: var(--purple); text-align: center; text-decoration: none; font-size: 12px; }
+.footnote-popover {
+  position: fixed;
+  z-index: 45;
+  max-height: min(460px, calc(100vh - 140px));
+  padding: 20px 22px 16px;
+  overflow: auto;
+  border: 1px solid color-mix(in srgb, var(--gold) 62%, var(--line));
+  border-radius: 11px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  box-shadow: 0 22px 65px rgba(27, 19, 12, .28), 0 3px 12px rgba(27, 19, 12, .13);
+  backdrop-filter: blur(16px);
+  animation: footnote-in .18s ease-out;
+}
+.footnote-popover::before { content: ""; position: absolute; inset: 5px; border: 1px solid color-mix(in srgb, var(--gold) 26%, transparent); border-radius: 7px; pointer-events: none; }
+.footnote-header { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.footnote-header h2 { margin: 4px 0 0; font: 600 16px/1.4 "Noto Serif SC", "Songti SC", serif; }
+.footnote-actions { display: flex; gap: 4px; }
+.footnote-actions button { min-width: 34px; height: 32px; padding: 0 9px; border: 0; border-radius: 6px; color: var(--muted); background: transparent; cursor: pointer; font-size: 10px; }
+.footnote-actions button:last-child { padding: 0; font-size: 20px; }
+.footnote-actions button:hover { color: var(--ink); background: var(--paper-deep); }
+.footnote-content { position: relative; padding: 14px 1px 4px; outline: 0; font: 400 13px/1.9 "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", STSong, SimSun, serif; user-select: text; cursor: text; }
+.footnote-content .note-card, .footnote-content p { margin: 0; padding: 0; border: 0; background: transparent; }
+.footnote-content strong { color: color-mix(in srgb, var(--gold) 72%, var(--ink)); font-weight: 600; }
+.footnote-content a { color: var(--purple); }
+.footnote-hint { position: relative; margin: 10px 0 0; padding-top: 9px; border-top: 1px solid var(--line); color: var(--muted); font-size: 8.5px; letter-spacing: .04em; }
+@keyframes footnote-in { from { opacity: 0; transform: translateY(7px) scale(.985); } }
 .toast { position: fixed; z-index: 50; left: 50%; bottom: 66px; padding: 9px 15px; border-radius: 99px; color: #fff; background: #352c24; box-shadow: var(--shadow); font-size: 11px; opacity: 0; transform: translate(-50%, 12px); pointer-events: none; transition: .2s; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
@@ -187,6 +256,8 @@ button { color: inherit; }
   .page-turn { top: auto; bottom: 8px; width: 42px; height: 42px; border-radius: 50%; background: rgba(60, 47, 34, .09); }
   .page-turn-prev { left: 7px; }.page-turn-next { right: 7px; }
   .progressbar { grid-template-columns: 34px 1fr 34px; }.progress-labels { font-size: 8.5px; }
+  .footnote-popover { left: 12px !important; right: 12px; top: auto !important; bottom: 56px; width: auto !important; max-height: min(58vh, 470px); padding: 18px 19px 14px; }
+  .footnote-content { font-size: 12.5px; line-height: 1.85; }
 }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }

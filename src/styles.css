@@ -246,18 +246,41 @@ button { color: inherit; }
 }
 
 @media (max-width: 560px) {
-  .app { grid-template-rows: 58px minmax(0, 1fr) 44px; }
+  .app { grid-template-rows: 58px minmax(0, 1fr); }
   .topbar { padding: 0 8px; }.action-label { display: none; }.text-button { min-width: 38px; padding: 0; justify-content: center; }
   .brand-copy strong { font-size: 13px; }.brand-copy span { max-width: 42vw; }
-  .sidebar, .panel { top: 58px; bottom: 44px; }
-  .scrim { inset: 58px 0 44px; }
+  .sidebar, .panel { top: 58px; bottom: 0; }
+  .scrim { inset: 58px 0 0; }
   .panel { padding: 22px 18px; }
   .viewer { inset-inline: 0; }
-  .page-turn { top: auto; bottom: 8px; width: 42px; height: 42px; border-radius: 50%; background: rgba(60, 47, 34, .09); }
-  .page-turn-prev { left: 7px; }.page-turn-next { right: 7px; }
-  .progressbar { grid-template-columns: 34px 1fr 34px; }.progress-labels { font-size: 8.5px; }
-  .footnote-popover { left: 12px !important; right: 12px; top: auto !important; bottom: 56px; width: auto !important; max-height: min(58vh, 470px); padding: 18px 19px 14px; }
+  .page-turn, .footer-nav { display: none; }
+  .progressbar {
+    position: fixed;
+    z-index: 20;
+    left: 13px;
+    right: 13px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: 1fr;
+    height: 48px;
+    padding: 9px 14px 8px;
+    border: 1px solid color-mix(in srgb, var(--gold) 34%, var(--line));
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    box-shadow: 0 12px 34px rgba(29, 20, 13, .2);
+    backdrop-filter: blur(14px);
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity .2s ease, transform .2s ease, visibility .2s;
+  }
+  .app.mobile-progress-visible .progressbar { opacity: 1; transform: translateY(0); pointer-events: auto; visibility: visible; }
+  .progress-labels { font-size: 8.5px; }
+  .footnote-popover { left: 12px !important; right: 12px; top: auto !important; bottom: max(14px, env(safe-area-inset-bottom)); width: auto !important; max-height: min(58vh, 470px); padding: 18px 19px 14px; }
   .footnote-content { font-size: 12.5px; line-height: 1.85; }
+  .toast { bottom: max(16px, env(safe-area-inset-bottom)); }
+  .app.mobile-progress-visible .toast { bottom: 72px; }
 }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }

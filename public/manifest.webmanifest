@@ -1,0 +1,10 @@
+{
+  "name": "阿莱克修斯传 · The Alexiad",
+  "short_name": "阿莱克修斯传",
+  "description": "安娜·科穆宁娜《阿莱克修斯传》中文线上阅读版",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f0e2",
+  "theme_color": "#201a15",
+  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

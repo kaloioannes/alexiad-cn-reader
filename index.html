@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1d1712" />
+    <meta name="description" content="安娜·科穆宁娜《阿莱克修斯传》中文线上阅读版。完整收录正文、序言、注释、图片、谱系图与附录。" />
+    <meta property="og:title" content="阿莱克修斯传 · The Alexiad" />
+    <meta property="og:description" content="安娜·科穆宁娜著，AkiraHee 中文译校。出版级 EPUB 在线阅读。" />
+    <meta property="og:type" content="book" />
+    <meta property="og:image" content="./assets/cover.png" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>阿莱克修斯传 · The Alexiad</title>
+  </head>
+  <body>
+    <div id="app" class="app" data-theme="parchment">
+      <header class="topbar">
+        <div class="brand">
+          <button id="menuButton" class="icon-button mobile-only" type="button" aria-label="打开目录" aria-expanded="false">
+            <span aria-hidden="true">☰</span>
+          </button>
+          <div class="brand-mark" aria-hidden="true">A</div>
+          <div class="brand-copy">
+            <strong>阿莱克修斯传</strong>
+            <span id="sectionTitle">THE ALEXIAD</span>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button id="searchButton" class="text-button" type="button" title="全文搜索（/）"><span aria-hidden="true">⌕</span><span class="action-label">搜索</span></button>
+          <button id="settingsButton" class="text-button" type="button" title="阅读设置"><span aria-hidden="true">Aa</span><span class="action-label">设置</span></button>
+          <button id="fullscreenButton" class="icon-button" type="button" aria-label="全屏阅读" title="全屏阅读"><span aria-hidden="true">⛶</span></button>
+        </div>
+      </header>
+
+      <div class="reading-layout">
+        <aside id="sidebar" class="sidebar" aria-label="书籍目录">
+          <div class="book-card">
+            <img src="./assets/cover.png" alt="《阿莱克修斯传》封面" />
+            <div>
+              <p class="eyebrow">安娜·科穆宁娜</p>
+              <h1>阿莱克修斯传</h1>
+              <p>AkiraHee 中文译校</p>
+            </div>
+          </div>
+          <nav id="toc" class="toc" aria-label="章节目录">
+            <div class="toc-loading"><span></span><span></span><span></span></div>
+          </nav>
+          <div class="sidebar-footer">
+            <a class="download-link" href="./book/alexiad.epub" download="阿莱克修斯传.epub">下载原版 EPUB</a>
+            <button id="bookInfoButton" class="quiet-button" type="button">版本与完整性</button>
+          </div>
+        </aside>
+
+        <main class="reader-shell">
+          <div id="loading" class="loading-screen" role="status" aria-live="polite">
+            <div class="loading-ornament" aria-hidden="true">✦</div>
+            <p>正在展卷</p>
+            <div class="loading-rule"><span></span></div>
+          </div>
+          <div id="viewer" class="viewer" aria-label="电子书正文"></div>
+          <button id="prevButton" class="page-turn page-turn-prev" type="button" aria-label="上一页"><span aria-hidden="true">‹</span></button>
+          <button id="nextButton" class="page-turn page-turn-next" type="button" aria-label="下一页"><span aria-hidden="true">›</span></button>
+        </main>
+      </div>
+
+      <footer class="progressbar">
+        <button id="prevFooter" class="footer-nav" type="button" aria-label="上一页">←</button>
+        <div class="progress-meta">
+          <input id="progressRange" type="range" min="0" max="1000" value="0" aria-label="阅读进度" />
+          <div class="progress-labels"><span id="locationLabel">正在载入…</span><span id="percentLabel">0%</span></div>
+        </div>
+        <button id="nextFooter" class="footer-nav" type="button" aria-label="下一页">→</button>
+      </footer>
+
+      <div id="scrim" class="scrim" hidden></div>
+
+      <section id="searchPanel" class="panel search-panel" aria-labelledby="searchTitle" hidden>
+        <div class="panel-header">
+          <div><p class="eyebrow">全书检索</p><h2 id="searchTitle">寻找文字</h2></div>
+          <button class="icon-button close-panel" type="button" aria-label="关闭搜索">×</button>
+        </div>
+        <form id="searchForm" class="search-form">
+          <input id="searchInput" type="search" placeholder="输入人物、地点或事件…" autocomplete="off" />
+          <button type="submit">搜索</button>
+        </form>
+        <p id="searchStatus" class="panel-status">输入两个或更多字符，检索全书正文。</p>
+        <div id="searchResults" class="search-results"></div>
+      </section>
+
+      <section id="settingsPanel" class="panel settings-panel" aria-labelledby="settingsTitle" hidden>
+        <div class="panel-header">
+          <div><p class="eyebrow">阅读偏好</p><h2 id="settingsTitle">排版与观感</h2></div>
+          <button class="icon-button close-panel" type="button" aria-label="关闭设置">×</button>
+        </div>
+        <div class="setting-group">
+          <label>配色</label>
+          <div class="segmented" role="group" aria-label="阅读配色">
+            <button data-theme-value="parchment" type="button">羊皮纸</button>
+            <button data-theme-value="light" type="button">明亮</button>
+            <button data-theme-value="night" type="button">夜间</button>
+          </div>
+        </div>
+        <div class="setting-group">
+          <label for="fontSize">字号 <output id="fontSizeValue">100%</output></label>
+          <input id="fontSize" type="range" min="80" max="150" step="5" value="100" />
+        </div>
+        <div class="setting-group">
+          <label for="lineHeight">行距 <output id="lineHeightValue">1.86</output></label>
+          <input id="lineHeight" type="range" min="1.5" max="2.3" step="0.01" value="1.86" />
+        </div>
+        <div class="setting-group">
+          <label>翻阅方式</label>
+          <div class="segmented" role="group" aria-label="翻阅方式">
+            <button data-flow-value="paginated" type="button">分页</button>
+            <button data-flow-value="scrolled-doc" type="button">滚动</button>
+          </div>
+        </div>
+        <button id="resetSettings" class="reset-button" type="button">恢复原版排版</button>
+      </section>
+
+      <dialog id="bookInfo" class="book-info">
+        <button id="closeBookInfo" class="dialog-close" type="button" aria-label="关闭">×</button>
+        <p class="eyebrow">数字版本档案</p>
+        <h2>完整呈现，原件留存</h2>
+        <p>网页阅读器直接解析原始 EPUB，不转换或重排源文件。正文、序言、编辑说明、注释、图片、谱系图、目录与附录均由 EPUB 自身资源呈现。</p>
+        <dl>
+          <div><dt>文件大小</dt><dd>4,057,189 字节</dd></div>
+          <div><dt>阅读顺序</dt><dd>28 个文档</dd></div>
+          <div><dt>归档资源</dt><dd>39 项，CRC 全部通过</dd></div>
+          <div class="hash"><dt>SHA-256</dt><dd>A37C45DEEB85076EF4EE2BD6A86F71F09C4C14A63B06050135C1CCA164F0DCE9</dd></div>
+        </dl>
+        <a href="./book/alexiad.epub" download="阿莱克修斯传.epub" class="primary-link">下载逐字节一致的 EPUB 原件</a>
+      </dialog>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

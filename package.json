@@ -1,0 +1,18 @@
+{
+  "name": "alexiad-cn-reader",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check:epub": "node scripts/verify-epub.mjs"
+  },
+  "dependencies": {
+    "epubjs": "^0.3.93"
+  },
+  "devDependencies": {
+    "vite": "^7.1.1"
+  }
+}

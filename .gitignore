@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.epub-inspect/
+.vite/
+*.log

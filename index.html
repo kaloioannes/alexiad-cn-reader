@@ -111,6 +111,20 @@
           <input id="lineHeight" type="range" min="1.5" max="2.3" step="0.01" value="1.86" />
         </div>
         <div class="setting-group">
+          <label>正文字体 <span id="fontFamilyLabel">舒适黑体</span></label>
+          <div class="font-grid" role="group" aria-label="正文字体">
+            <button data-font-value="sans" type="button"><span class="font-sample font-sans">阅</span>舒适黑体</button>
+            <button data-font-value="serif" type="button"><span class="font-sample font-serif">阅</span>雅致宋体</button>
+            <button data-font-value="kai" type="button"><span class="font-sample font-kai">阅</span>清朗楷体</button>
+            <button data-font-value="system" type="button"><span class="font-sample font-system">阅</span>系统字体</button>
+          </div>
+          <input id="customFontInput" class="visually-hidden" type="file" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2" />
+          <button id="customFontButton" class="custom-font-button" type="button">
+            <span aria-hidden="true">＋</span><span id="customFontName">导入本地字体</span>
+          </button>
+          <p class="setting-hint">字体文件只保存在这台设备的浏览器中，不会上传。</p>
+        </div>
+        <div class="setting-group">
           <label>翻阅方式</label>
           <div class="segmented" role="group" aria-label="翻阅方式">
             <button data-flow-value="paginated" type="button">分页</button>
@@ -133,6 +147,21 @@
         </dl>
         <a href="./book/alexiad.epub" download="阿莱克修斯传.epub" class="primary-link">下载逐字节一致的 EPUB 原件</a>
       </dialog>
+
+      <section id="footnotePopover" class="footnote-popover" role="dialog" aria-labelledby="footnoteTitle" hidden>
+        <div class="footnote-header">
+          <div>
+            <p class="eyebrow">随文注释</p>
+            <h2 id="footnoteTitle">第 <span id="footnoteNumber"></span> 注</h2>
+          </div>
+          <div class="footnote-actions">
+            <button id="copyFootnote" type="button" title="复制注释内容">复制</button>
+            <button id="closeFootnote" type="button" aria-label="关闭注释">×</button>
+          </div>
+        </div>
+        <div id="footnoteContent" class="footnote-content" tabindex="0"></div>
+        <p class="footnote-hint">可以选择并复制文字；关闭前不会自动消失。</p>
+      </section>
 
       <div id="toast" class="toast" role="status" aria-live="polite"></div>
     </div>

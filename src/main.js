@@ -13,6 +13,8 @@ const FONT_OPTIONS = {
   system: { label: "系统字体", stack: 'system-ui, -apple-system, "Segoe UI", sans-serif' },
   custom: { label: "自定义字体", stack: `"${CUSTOM_FONT_FAMILY}", serif` },
 };
+const MOBILE_READER_QUERY = "(max-width: 560px)";
+const mobileReader = matchMedia(MOBILE_READER_QUERY);
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -20,7 +22,7 @@ const $$ = (selector) => [...document.querySelectorAll(selector)];
 const els = {
   app: $("#app"), viewer: $("#viewer"), loading: $("#loading"), toc: $("#toc"), sidebar: $("#sidebar"),
   menu: $("#menuButton"), scrim: $("#scrim"), sectionTitle: $("#sectionTitle"), location: $("#locationLabel"),
-  percent: $("#percentLabel"), progress: $("#progressRange"), searchPanel: $("#searchPanel"),
+  percent: $("#percentLabel"), progress: $("#progressRange"), progressbar: $(".progressbar"), searchPanel: $("#searchPanel"),
   settingsPanel: $("#settingsPanel"), searchInput: $("#searchInput"), searchResults: $("#searchResults"),
   searchStatus: $("#searchStatus"), toast: $("#toast"), info: $("#bookInfo"),
   footnote: $("#footnotePopover"), footnoteNumber: $("#footnoteNumber"), footnoteContent: $("#footnoteContent"),
@@ -36,6 +38,7 @@ let tocIndex = new Map();
 let searchToken = 0;
 let customFontUrl;
 let activeFootnoteAnchor;
+let mobileProgressTimer;
 
 function safeParse(value) {
   try { return JSON.parse(value) || {}; } catch { return {}; }
@@ -50,6 +53,65 @@ function toast(message) {
   els.toast.classList.add("show");
   clearTimeout(toast.timer);
   toast.timer = setTimeout(() => els.toast.classList.remove("show"), 2200);
+}
+
+function setMobileProgressVisible(visible, autoHide = true) {
+  clearTimeout(mobileProgressTimer);
+  if (!mobileReader.matches) {
+    els.app.classList.remove("mobile-progress-visible");
+    els.progressbar.removeAttribute("aria-hidden");
+    els.progressbar.inert = false;
+    return;
+  }
+  els.app.classList.toggle("mobile-progress-visible", visible);
+  els.progressbar.setAttribute("aria-hidden", String(!visible));
+  els.progressbar.inert = !visible;
+  if (visible && autoHide) {
+    mobileProgressTimer = setTimeout(() => setMobileProgressVisible(false), 4200);
+  }
+}
+
+function toggleMobileProgress() {
+  if (!mobileReader.matches) return;
+  setMobileProgressVisible(!els.app.classList.contains("mobile-progress-visible"));
+}
+
+function installMobileGestures(contents) {
+  const doc = contents.document;
+  let pointerStart;
+  doc.documentElement.style.touchAction = "pan-y pinch-zoom";
+
+  doc.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary) return;
+    pointerStart = {
+      x: event.clientX,
+      y: event.clientY,
+      time: event.timeStamp,
+      target: event.target,
+    };
+  }, { passive: true });
+
+  doc.addEventListener("pointercancel", () => { pointerStart = undefined; }, { passive: true });
+
+  doc.addEventListener("pointerup", (event) => {
+    if (!pointerStart || !event.isPrimary || !mobileReader.matches) return;
+    const start = pointerStart;
+    pointerStart = undefined;
+    const deltaX = event.clientX - start.x;
+    const deltaY = event.clientY - start.y;
+    const distance = Math.hypot(deltaX, deltaY);
+    const duration = event.timeStamp - start.time;
+    const interactive = start.target.closest?.("a, button, input, textarea, select, [contenteditable='true']");
+
+    if (Math.abs(deltaX) >= 52 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25 && duration < 900) {
+      event.preventDefault();
+      setMobileProgressVisible(false);
+      if (deltaX < 0) rendition.next(); else rendition.prev();
+      return;
+    }
+
+    if (!interactive && distance < 12 && duration < 650) toggleMobileProgress();
+  }, { passive: false });
 }
 
 function setTheme(name) {
@@ -165,6 +227,7 @@ async function importCustomFont(file) {
 }
 
 function openPanel(panel) {
+  setMobileProgressVisible(false);
   [els.searchPanel, els.settingsPanel].forEach((item) => { item.hidden = item !== panel; });
   els.scrim.hidden = false;
   requestAnimationFrame(() => panel.classList.add("open"));
@@ -213,6 +276,7 @@ function positionFootnote(anchor, contents) {
 }
 
 function showFootnote(anchor, contents) {
+  setMobileProgressVisible(false);
   const href = anchor.getAttribute("href") || "";
   const encodedId = href.includes("#") ? href.slice(href.lastIndexOf("#") + 1) : "";
   let targetId = encodedId;
@@ -417,6 +481,7 @@ async function init() {
       anchor.setAttribute("title", `查看第 ${anchor.textContent.trim()} 注`);
     });
     doc.addEventListener("click", (event) => handleFootnoteClick(event, contents), true);
+    installMobileGestures(contents);
     installCustomFontInContents(contents);
   });
   rendition.on("relocated", updateLocation);
@@ -494,6 +559,9 @@ els.progress.addEventListener("change", (event) => {
   const cfi = book.locations.cfiFromPercentage(percentage);
   if (cfi) rendition.display(cfi);
 });
+els.progress.addEventListener("pointerdown", () => setMobileProgressVisible(true, false));
+els.progress.addEventListener("pointerup", () => setMobileProgressVisible(true));
+mobileReader.addEventListener("change", () => setMobileProgressVisible(false));
 $("#bookInfoButton").addEventListener("click", () => els.info.showModal());
 $("#closeBookInfo").addEventListener("click", () => els.info.close());
 els.info.addEventListener("click", (event) => { if (event.target === els.info) els.info.close(); });
@@ -502,4 +570,5 @@ if ("serviceWorker" in navigator && import.meta.env.PROD) {
   window.addEventListener("load", () => navigator.serviceWorker.register(`${BASE}sw.js`, { scope: BASE }).catch(console.warn));
 }
 
+setMobileProgressVisible(false);
 init();

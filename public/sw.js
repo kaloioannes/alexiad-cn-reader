@@ -1,4 +1,4 @@
-const CACHE = "alexiad-reader-v3";
+const CACHE = "alexiad-reader-v4";
 const BASE = new URL("./", self.location).pathname;
 const APP_SHELL = [BASE, `${BASE}manifest.webmanifest`, `${BASE}icon.svg`, `${BASE}assets/cover.png`, `${BASE}book/alexiad.epub`];
 
